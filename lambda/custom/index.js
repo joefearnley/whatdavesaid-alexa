@@ -3,71 +3,25 @@
 
 const Alexa = require('ask-sdk-core');
 
-const STREAMS = [
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/black-metal.mp3",
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/bought-a-new-part.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/challenge-to-a-duel.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url":   "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/clamy-feeling.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/futons-instead-of-pews.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/hahaha.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/hot-damn.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/large-can-of-beer.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/pansy-immune-system.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/pessimistic.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/smooth-as-silk.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/upper-football.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/where-you-going.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/wheres-the-buffet.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/who-is-this.mp3"
-  },
-  {
-    "token": "stream-12",
-    "url": "https://github.com/joefearnley/whatdavesaid/blob/2afc862124937cc7355fe5d6e63eadc0b733fc38/audio/william-butterfield.mp3"
-  }
+const AUDIO_BASE_URL = 'https://joefearnley.com/whatdavesaid/audio/';
+
+const CLIPS = [
+  'black-metal',
+  'bought-a-new-part',
+  'challenge-to-a-duel',
+  'clamy-feeling',
+  'futons-instead-of-pews',
+  'hahaha',
+  'hot-damn',
+  'large-can-of-beer',
+  'pansy-immune-system',
+  'pessimistic',
+  'smooth-as-silk',
+  'upper-football',
+  'where-you-going',
+  'wheres-the-buffet',
+  'who-is-this',
+  'william-butterfield',
 ];
 
 const PlayStreamIntentHandler = {
@@ -80,10 +34,10 @@ const PlayStreamIntentHandler = {
   },
   handle(handlerInput) {
 
-    let steam = STREAMS[Math.floor(Math.random() * clips.length)];
+    const clip = CLIPS[Math.floor(Math.random() * CLIPS.length)];
 
     handlerInput.responseBuilder
-      .addAudioPlayerPlayDirective('REPLACE_ALL', stream.url, stream.token, 0, null, stream.metadata);
+      .addAudioPlayerPlayDirective('REPLACE_ALL', `${AUDIO_BASE_URL}${clip}.mp3`, clip, 0, null);
 
     return handlerInput.responseBuilder
       .getResponse();
@@ -124,6 +78,7 @@ const CancelAndStopIntentHandler = {
   canHandle(handlerInput) {
     return handlerInput.requestEnvelope.request.type === 'IntentRequest'
       && (handlerInput.requestEnvelope.request.intent.name === 'AMAZON.StopIntent'
+        || handlerInput.requestEnvelope.request.intent.name === 'AMAZON.CancelIntent'
         || handlerInput.requestEnvelope.request.intent.name === 'AMAZON.PauseIntent');
   },
   handle(handlerInput) {
